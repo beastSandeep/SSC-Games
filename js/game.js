@@ -1,4 +1,5 @@
 document.addEventListener("alpine:init", () => {
+  console.log("Alpine init started");
   Alpine.data("mathGame", () => ({
     screen: "setup", // setup, game, result
     numQuestions: 10,
@@ -18,13 +19,22 @@ document.addEventListener("alpine:init", () => {
     questions: [],
     currentAnswer: "",
     score: 0,
-    history: JSON.parse(localStorage.getItem("mathGameHistory") || "[]"),
+    history: (() => {
+      try {
+        return JSON.parse(localStorage.getItem("mathGameHistory") || "[]");
+      } catch (e) {
+        console.error("Failed to parse history", e);
+        return [];
+      }
+    })(),
     feedback: null, // 'correct', 'incorrect'
     correctAnswerText: "",
     timerDuration: 15,
     timeLeft: 0,
     timerInterval: null,
     showHelp: false,
+    showStudyMaterial: false,
+    studyTab: 'tables',
     devMode: false,
     isDevSession: false,
     isMuted: false,

@@ -79,7 +79,7 @@
       }
 
       .glass-card {
-        background: rgba(255, 255, 2f55, 0.95);
+        background: rgba(255, 255, 255, 0.95);
         backdrop-filter: blur(10px);
         border: 1px solid rgba(255, 255, 255, 0.2);
       }
@@ -143,7 +143,7 @@
       <div class="blob"></div>
       <div class="blob blob-2"></div>
     </div>
-    <div x-data="mathGame()" x-cloak class="w-full max-w-2xl relative">
+    <div x-data="mathGame()" class="w-full max-w-2xl relative">
       <!-- GLOBAL AUDIO TOGGLE -->
       <div class="fixed top-6 left-6 z-40">
         <button
@@ -254,6 +254,177 @@
         </div>
       </div>
 
+      <!-- STUDY MATERIAL OVERLAY -->
+      <div
+        x-show="showStudyMaterial"
+        x-transition
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm"
+      >
+        <div
+          @click.away="showStudyMaterial = false"
+          class="bg-white rounded-[2.5rem] p-6 md:p-10 max-w-4xl w-full shadow-2xl animate-pop flex flex-col max-h-[90vh]"
+        >
+          <div class="flex justify-between items-center mb-8">
+            <h3 class="text-3xl font-black text-slate-800 flex items-center">
+              <span class="bg-blue-100 text-blue-600 p-2 rounded-xl mr-3"
+                >📚</span
+              >
+              Study Material
+            </h3>
+            <div class="flex items-center gap-2">
+              <a
+                href="math_cheat_sheet_class8.pdf"
+                target="_blank"
+                class="flex items-center gap-2 px-4 py-2 bg-rose-50 text-rose-600 rounded-xl text-xs font-bold hover:bg-rose-100 transition-all border border-rose-100"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                  ></path>
+                </svg>
+                View PDF
+              </a>
+              <button
+                @click="showStudyMaterial = false"
+                class="p-2 hover:bg-slate-100 rounded-xl transition-all"
+              >
+                <svg
+                  class="w-6 h-6 text-slate-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="flex gap-2 mb-6 p-1 bg-slate-100 rounded-2xl">
+            <template x-for="tab in ['tables', 'squares', 'cubes']">
+              <button
+                @click="studyTab = tab; playSound('click')"
+                class="flex-1 py-2 rounded-xl font-bold transition-all capitalize"
+                :class="studyTab === tab ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'"
+                x-text="tab"
+              ></button>
+            </template>
+          </div>
+
+          <!-- Content -->
+          <div class="overflow-y-auto flex-1 pr-2 custom-scrollbar">
+            <!-- Tables Tab -->
+            <div
+              x-show="studyTab === 'tables'"
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-2"
+            >
+              <template
+                x-for="i in [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]"
+              >
+                <div
+                  class="bg-white rounded-2xl border-2 border-slate-100 shadow-sm overflow-hidden hover:border-blue-200 transition-colors"
+                >
+                  <div class="bg-blue-600 px-4 py-2 text-center">
+                    <span
+                      class="text-white font-black text-sm uppercase tracking-widest"
+                      x-text="'Table of ' + i"
+                    ></span>
+                  </div>
+                  <div class="p-4 space-y-2">
+                    <template x-for="j in [1,2,3,4,5,6,7,8,9,10]">
+                      <div
+                        class="flex justify-between items-center text-sm font-bold border-b border-slate-50 last:border-0 pb-1"
+                      >
+                        <span
+                          class="text-slate-400"
+                          x-text="i + ' × ' + j"
+                        ></span>
+                        <span
+                          class="text-blue-600 font-black"
+                          x-text="i*j"
+                        ></span>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+
+            <!-- Squares Tab -->
+            <div
+              x-show="studyTab === 'squares'"
+              class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4 p-2"
+            >
+              <template x-for="i in 50">
+                <div
+                  class="bg-white rounded-2xl border-2 border-emerald-50 shadow-sm flex flex-col items-center overflow-hidden hover:border-emerald-200 transition-all hover:-translate-y-1"
+                >
+                  <div class="bg-emerald-500 w-full py-1 text-center">
+                    <span
+                      class="text-[10px] font-black text-white uppercase tracking-tighter"
+                      x-text="i + ' SQUARED'"
+                    ></span>
+                  </div>
+                  <div class="p-4 flex flex-col items-center">
+                    <div
+                      class="text-xs font-bold text-slate-400 mb-1"
+                      x-text="i + ' × ' + i"
+                    ></div>
+                    <div
+                      class="text-2xl font-black text-slate-800"
+                      x-text="i*i"
+                    ></div>
+                  </div>
+                </div>
+              </template>
+            </div>
+
+            <!-- Cubes Tab -->
+            <div
+              x-show="studyTab === 'cubes'"
+              class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4 p-2"
+            >
+              <template x-for="i in 30">
+                <div
+                  class="bg-white rounded-2xl border-2 border-indigo-50 shadow-sm flex flex-col items-center overflow-hidden hover:border-indigo-200 transition-all hover:-translate-y-1"
+                >
+                  <div class="bg-indigo-500 w-full py-1 text-center">
+                    <span
+                      class="text-[10px] font-black text-white uppercase tracking-tighter"
+                      x-text="i + ' CUBED'"
+                    ></span>
+                  </div>
+                  <div class="p-4 flex flex-col items-center">
+                    <div
+                      class="text-xs font-bold text-slate-400 mb-1"
+                      x-text="i + ' × ' + i + ' × ' + i"
+                    ></div>
+                    <div
+                      class="text-2xl font-black text-slate-800"
+                      x-text="i*i*i"
+                    ></div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- SETUP SCREEN -->
       <div
         x-show="screen === 'setup'"
@@ -270,24 +441,46 @@
               Power up your mental math skills!
             </p>
           </div>
-          <button
-            @click="showHelp = true"
-            class="bg-slate-100 hover:bg-slate-200 p-3 rounded-2xl transition-all"
-          >
-            <svg
-              class="w-6 h-6 text-slate-600"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+          <div class="flex gap-3">
+            <button
+              @click="showStudyMaterial = true; playSound('click')"
+              class="bg-blue-50 hover:bg-blue-100 p-3 rounded-2xl transition-all border border-blue-100 group"
+              title="Study Material"
             >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-              ></path>
-            </svg>
-          </button>
+              <svg
+                class="w-6 h-6 text-blue-600 group-hover:scale-110 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                ></path>
+              </svg>
+            </button>
+            <button
+              @click="showHelp = true; playSound('click')"
+              class="bg-slate-50 hover:bg-slate-100 p-3 rounded-2xl transition-all border border-slate-100 group"
+              title="How to Play"
+            >
+              <svg
+                class="w-6 h-6 text-slate-600 group-hover:scale-110 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                ></path>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <!-- DEV MODE PANEL -->
